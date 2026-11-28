@@ -1,7 +1,7 @@
 #include "Scene.h"
 #include <ctime>
 
-constexpr auto NUMTREES = 1;
+constexpr auto NUMTREES = 2;
 
 int Scene::width(800);
 int Scene::height(600);
@@ -19,12 +19,12 @@ void Scene::init(int _width, int _height) {
 	width = _width;
 	height = _height;
 	glfwInit();
-	/*
+	
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 	glfwWindowHint(GLFW_SAMPLES, 8);
-	*/
+	
 
 	window = glfwCreateWindow(width, height, "Tree Generator - 0000 FPS", nullptr, nullptr);
 	if (window == nullptr) {
