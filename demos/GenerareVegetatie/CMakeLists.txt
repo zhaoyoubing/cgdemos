@@ -31,6 +31,7 @@ target_link_libraries(${PROJ_NAME} PRIVATE
     glfw
     freeglut_static
     glm
+    spdlog::spdlog
 )
 
 # copy shaders and models to the target directory

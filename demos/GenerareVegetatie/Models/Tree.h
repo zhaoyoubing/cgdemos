@@ -26,7 +26,7 @@
 
 typedef std::vector<std::vector<unsigned int> > matrice;
 
-typedef enum LODLEVELS {
+enum LODLEVELS {
 	FULLLOD = 0,
 	PARTIALLOD = 1,
 	LOWLOD = 2,

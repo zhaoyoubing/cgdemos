@@ -17,6 +17,8 @@
 #include "GL\glew.h"
 #include "GLFW\glfw3.h"
 
+#include "spdlog/spdlog.h"
+
 // variabile pentru programele shader
 GLuint terrainShader, grassShader, treeShader, cubeMapShader, leafShader;
 
@@ -299,6 +301,7 @@ void initVectors()
 	spotlightPosition = glm::vec3(0, 70, 0);
 	wind = glm::vec3(2, 0.5, 2);
 
+	spdlog::debug("eye pos {} {} {}", eyePosition.x, eyePosition.y, eyePosition.z);
 	matView = glm::lookAt(eyePosition, glm::vec3(1100, 150, 1100), up);
 
 }
@@ -543,6 +546,7 @@ void reshapeView(int width, int height)
 {
 	//reshape
 	// if (height == 0) height = 1;
+	spdlog::debug("width {} height {}", width, height);
 	glViewport(0, 0, width, height);
 	matProjection = glm::perspective(90.0f, (float)width / (float)height, 0.1f, 10000.0f);
 }
@@ -581,9 +585,9 @@ void renderScene(void) {
 
 	drawCubeMap();
 	drawTerrain();
-	drawVegetation();
+	//drawVegetation();
 
-	doMovements();
+	//doMovements();
 
 	glutSwapBuffers();
 
@@ -665,6 +669,7 @@ void mouseMove(int mouse_x, int mouse_y){
 			right = glm::vec3(sin(xrot - 3.14f / 2.0f), 0.0f, cos(xrot - 3.14f / 2.0f));
 			up = glm::cross(right, dir);
 
+			spdlog::debug("eye pos {} {} {}", eyePosition.x, eyePosition.y, eyePosition.z);
 			matView = glm::lookAt(eyePosition, eyePosition + dir, up);
 			lastx = mouse_x;
 			lasty = mouse_y;
@@ -679,6 +684,8 @@ void mouseScroll(int wheel, int direction, int mouse_x, int mouse_y){ std::cout 
 
 int main(int argc, char **argv)
 {
+
+	spdlog::set_level(spdlog::level::debug);
 
 	srand(time(NULL));
 	time(&startTime);
@@ -720,7 +727,7 @@ int main(int argc, char **argv)
 
 	const unsigned char* version = glGetString(GL_VERSION);
 	std::cout << "Using openGL version " << version << std::endl;
-	glutFullScreen();           // making the window full screen
+	//glutFullScreen();           // making the window full screen
 	fpsLastTime = 0;
 	fpsCurrentTime = 0;
 	glfwSetTime(0);

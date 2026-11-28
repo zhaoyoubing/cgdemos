@@ -2,10 +2,10 @@
 #pragma once
 
 #include<iostream>
-#include<stdio.h>;
-#include<stdlib.h>;
-#include<fstream>;
-#include<vector>;
+#include<stdio.h>
+#include<stdlib.h>
+#include<fstream>
+#include<vector>
 
 #include "..\Models\VertexFormat.h"
 #include "..\Models\Terrain.h"
