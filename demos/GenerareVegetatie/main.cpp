@@ -301,7 +301,7 @@ void initVectors()
 	spotlightPosition = glm::vec3(0, 70, 0);
 	wind = glm::vec3(2, 0.5, 2);
 
-	spdlog::debug("eye pos {} {} {}", eyePosition.x, eyePosition.y, eyePosition.z);
+	spdlog::debug("eye pos {} {} {} up {} {} {}", eyePosition.x, eyePosition.y, eyePosition.z, up.x, up.y , up.z);
 	matView = glm::lookAt(eyePosition, glm::vec3(1100, 150, 1100), up);
 
 }
@@ -401,6 +401,8 @@ void initVegetation()
 	int terrainWidth = tLand->getWidth();
 	int terrainHeight = tLand->getHeight();
 
+	spdlog::debug("Terrain width {} height {}", terrainWidth, terrainHeight);
+
 	for (size_t i = 0; i < terrainWidth * 40; i += 1000) {
 		for (size_t j = 0; j < terrainHeight * 40; j += 1000) {
 			vecGrass.push_back(new Grass(noGrass, nGrassWidth, nGrassHeight, i, j, fGrassRadius, tLand));
@@ -460,9 +462,14 @@ void drawTerrain() {
 
 void drawVegetation() {
 
+	
 	time(&currentTime);
 
+	spdlog::trace("number of trees {} current time {} start time {}", noTrees, currentTime, startTime);
+
 	float seconds = difftime(currentTime, startTime) * 5;
+
+	//spdlog::debug("seconds {}", seconds);
 
 	for (int i = 0; i < noTrees; i++) {
 
@@ -485,6 +492,7 @@ void drawVegetation() {
 
 		glUniform1i(glGetUniformLocation(treeShader, "textura"), 1);
 
+		spdlog::trace("tree lod level {}", treeLodLevel);
 		vecTrees[i]->drawTree(treeLodLevel);
 
 		glUseProgram(leafShader);
@@ -548,7 +556,8 @@ void reshapeView(int width, int height)
 	// if (height == 0) height = 1;
 	spdlog::debug("width {} height {}", width, height);
 	glViewport(0, 0, width, height);
-	matProjection = glm::perspective(90.0f, (float)width / (float)height, 0.1f, 10000.0f);
+	//matProjection = glm::perspective(90.0f, (float)width / (float)height, 0.1f, 10000.0f);
+	matProjection = glm::ortho(-4000.0f, 8000.0f, -40000.0f, 40000.0f, -4000.0f, 10000.0f);
 }
 
 void doMovements()
@@ -572,8 +581,9 @@ void doMovements()
 }
 
 void renderScene(void) {
-
+    //glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+	
 
 	fpsCurrentTime = glfwGetTime();
 	noFrames++;
@@ -585,7 +595,7 @@ void renderScene(void) {
 
 	drawCubeMap();
 	drawTerrain();
-	//drawVegetation();
+	drawVegetation();
 
 	//doMovements();
 
@@ -595,6 +605,7 @@ void renderScene(void) {
 }
 
 void keyPressed(unsigned char key_pressed, int mouse_x, int mouse_y){
+	spdlog::debug("key pressed {}", key_pressed);
 	if (key_pressed == 27) exit(0);
 
 	if (key_pressed == 'w'){
@@ -669,7 +680,7 @@ void mouseMove(int mouse_x, int mouse_y){
 			right = glm::vec3(sin(xrot - 3.14f / 2.0f), 0.0f, cos(xrot - 3.14f / 2.0f));
 			up = glm::cross(right, dir);
 
-			spdlog::debug("eye pos {} {} {}", eyePosition.x, eyePosition.y, eyePosition.z);
+			spdlog::debug("eye pos {} {} {}, up {} {} {}", eyePosition.x, eyePosition.y, eyePosition.z, up.x, up.y, up.z);
 			matView = glm::lookAt(eyePosition, eyePosition + dir, up);
 			lastx = mouse_x;
 			lasty = mouse_y;

@@ -1,5 +1,6 @@
 /* Alexandru-Catalin Ciobanu 341C4*/
 #include "Tree.h"
+#include "spdlog/spdlog.h"
 
 Tree::Tree()
 {
@@ -238,12 +239,14 @@ void Tree::createLeaves(glm::vec3 branchStartCirclePosition, float branchLength,
 
 void Tree::createBranch(glm::vec3 startCirclePosition, glm::vec3 parentRotation, float branchLength, float branchSize, int level) {
 
+	spdlog::trace("branch length {}", branchLength);
 	std::vector<glm::vec3> vecCirclePositions;
 	
 	glm::vec3 middleCirclePosition;
 	float posX = startCirclePosition.x;
 	float posZ = startCirclePosition.z;
 	float posY = startCirclePosition.y;
+
 
 	float rotateStep = 50 + rand() % 16;
 	float fRotateAngle = rotateStep;
@@ -259,6 +262,7 @@ void Tree::createBranch(glm::vec3 startCirclePosition, glm::vec3 parentRotation,
 		selectResolution(l);
 		int verticesPerLevel = (2 * M_PI) / _resolution;
 
+		
 		float crtLevelDistance = branchLength / _noBranchCircles;
 		float crtLevelRadius = branchSize;
 		float nextLevelRadius = branchSize / 2;
@@ -467,6 +471,9 @@ void Tree::createTree()
 		selectResolution(0);
 
 		int verticesPerLevel = (2 * M_PI) / _resolution;
+
+		spdlog::trace("vertices per level {}, position x {} y {} z {}", verticesPerLevel, posX, posY, posZ);
+
 
 		vecStartPosition = glm::vec3(posX, posY, posZ);
 		float trunkRadius = _trunkRadius;

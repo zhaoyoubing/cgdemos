@@ -6,7 +6,7 @@ Grass::Grass()
 
 }
 
-Grass::Grass(int noGrassCount, float grassWidth, float grassHeight, int coordX, int coordZ, int radius, Terrain * terrain)
+Grass::Grass(int noGrassCount, float grassWidth, float grassHeight, int coordX, int coordZ, float radius, Terrain * terrain)
 {
 	_noGrassCount = noGrassCount;
 	_noGrass = 0;

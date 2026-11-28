@@ -22,7 +22,7 @@
 #include <stdlib.h>
 #include <math.h>
 
-#define M_PI 3.1415926535897932384626433832795
+const float M_PI = 3.1415927f;
 
 typedef std::vector<std::vector<unsigned int> > matrice;
 
@@ -56,7 +56,7 @@ public:
 private:
 	int _detailLevel;
 	int _noLeavesPerBranchCircle = 2;
-	int _leafSize = 4.5f;
+	float _leafSize = 4.5f;
 
 	int _noTrunkCircles = 6;
 	int _trunkLevelHeight = 40;

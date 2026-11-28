@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <math.h>
 
-#define M_PI 3.1415926535897932384626433832795
+//#define M_PI 3.1415926535897932384626433832795
 
 class Grass
 {
@@ -39,9 +39,9 @@ private:
 		GLuint _shaderProgram;
 		Terrain * _terrain;
 		int _noLODLevels = 3;
-		int _coordX = 0;
-		int _coordZ = 0;
-		int _coordY = 0;
+		float _coordX = 0;
+		float _coordZ = 0;
+		float _coordY = 0;
 		int _terrainScaleFactor = 0;
 		int _noGrass;
 
@@ -62,7 +62,7 @@ public:
 
 	Grass(int noGrassCount, int grassWidth, int grassHeight, float radius, Tree* tree);
 
-	Grass(int noGrassCount, float grassWidth, float grassHeight, int coordX, int coordZ,int grassRadius, Terrain * terrain);
+	Grass(int noGrassCount, float grassWidth, float grassHeight, int coordX, int coordZ, float grassRadius, Terrain * terrain);
 
 	void createGrass();
 
