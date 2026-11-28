@@ -296,7 +296,7 @@ int main() {
     LoadIcon("res/icon.png");
 
     Input::Init();
-    Input::SetCursorVisible(false);
+    Input::SetCursorVisible(true);
 
     InitialLoadShaders();
 

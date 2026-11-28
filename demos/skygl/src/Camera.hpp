@@ -29,6 +29,9 @@ struct Camera {
     double _lastx, _lasty;
 
     void updateControls(double dt) { // ! bad
+        if (! Input::IsLeftMouseDown())
+            return;
+
         // mouse
         double xoffset = Input::GetMouseX() - _lastx;
         double yoffset = Input::GetMouseY() - _lasty;
