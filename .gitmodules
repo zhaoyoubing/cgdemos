@@ -22,9 +22,3 @@
 [submodule "submodules/bullet3"]
 	path = submodules/bullet3
 	url = https://github.com/bulletphysics/bullet3.git
-[submodule "submodules/freetype2"]
-	path = submodules/freetype2
-	url = https://github.com/source-foundry/freetype2.git
-[submodule "submodules/rapidjson"]
-	path = submodules/rapidjson
-	url = https://github.com/Tencent/rapidjson.git
