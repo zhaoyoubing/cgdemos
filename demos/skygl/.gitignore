@@ -1,0 +1,11 @@
+build
+imgui.ini
+out
+.clang-format
+.CMakeSettings.json
+.idea
+.vs
+/CMakeSettings.json
+vcpkg-configuration.json
+vcpkg.json
+/vcpkg_installed
