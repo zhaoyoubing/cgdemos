@@ -28,6 +28,8 @@ add_subdirectory(submodules/glew)
 
 add_subdirectory(submodules/freeglut)
 
+add_subdirectory(submodules/assimp)
+
 
 # 4. stb_image (Header-only) as an interface target
 #add_library(stb_image INTERFACE)
