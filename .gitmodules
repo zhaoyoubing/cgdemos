@@ -7,9 +7,6 @@
 [submodule "submodules/freeglut"]
 	path = submodules/freeglut
 	url = https://github.com/freeglut/freeglut
-[submodule "submodules/glew"]
-	path = submodules/glew
-	url = https://github.com/Perlmint/glew-cmake
 [submodule "submodules/spdlog"]
 	path = submodules/spdlog
 	url = https://github.com/gabime/spdlog.git
@@ -19,3 +16,6 @@
 [submodule "submodules/stb"]
 	path = submodules/stb
 	url = https://github.com/nothings/stb.git
+[submodule "submodules/glew"]
+	path = submodules/glew
+	url = https://github.com/Perlmint/glew-cmake.git
