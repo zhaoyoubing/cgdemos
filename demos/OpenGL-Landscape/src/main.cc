@@ -188,7 +188,7 @@ int main()
 	CreateObjects();
 	CreateShaders();
 
-	camera = Camera(glm::vec3(0.0f, 0.0f, 15.0f), glm::vec3(0.0f, 1.0f, 0.0f), -90.0f, 10.0f, 5.0f, 0.02f);
+	camera = Camera(glm::vec3(0.0f, 0.0f, 15.0f), glm::vec3(0.0f, 1.0f, 0.0f), -90.0f, 10.0f, 5.0f, 0.1f);
 
 	std::cout << "camera finished..." << std::endl;
 
@@ -248,7 +248,10 @@ int main()
 		glfwPollEvents();
 
         // mouse controls
-        camera.mouseControl(mainWindow.getXChange(), mainWindow.getYChange());
+        if (glfwGetMouseButton(mainWindow.mainWindow, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
+		    camera.mouseControl(mainWindow.getXChange(), mainWindow.getYChange());
+	    }
+        
         keyboard(mainWindow.getsKeys(), deltaTime, camera, trees);
         
 		if (direction) {

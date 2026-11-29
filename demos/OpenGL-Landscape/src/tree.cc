@@ -1,5 +1,6 @@
 #include "tree.h"
 #include <iostream>
+#include <algorithm>
 
 #define M_PI 3.1415926
 
@@ -40,6 +41,8 @@ Tree::Tree(int init_depth, int init_height, Texture* init_branchTexture, Texture
 			CreateCylinderBranchMesh();
 		}
 	}
+
+	numBranchRendered = std::min(2, (int)branchList.size());
 }
 
 void Tree::buildTree(Branch* root_branch, int tree_depth, int tree_height, int total_depth) {

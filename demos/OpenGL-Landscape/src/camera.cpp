@@ -37,6 +37,9 @@ void Camera::keyControl(bool* keys, GLfloat deltaTime) {
 }
 
 void Camera::mouseControl(GLfloat xChange, GLfloat yChange) {
+
+
+
 	xChange *= turnSpeed;
 	yChange *= turnSpeed;
 
