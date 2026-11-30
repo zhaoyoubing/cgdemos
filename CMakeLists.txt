@@ -55,6 +55,9 @@ add_subdirectory(submodules/spdlog)
 # 7. imgui (Static library) for GUI
 add_subdirectory(submodules/imgui)
 
+
+add_subdirectory(submodules/SDL2)
+
 #add_subdirectory(engine)
 
 # --- Include Sub-Apps ---
