@@ -58,7 +58,8 @@ add_subdirectory(submodules/imgui)
 
 add_subdirectory(submodules/SDL2)
 
-#add_subdirectory(engine)
 
 # --- Include Sub-Apps ---
 add_subdirectory(demos)
+
+add_subdirectory(dihara)

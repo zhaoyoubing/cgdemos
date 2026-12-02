@@ -4,9 +4,6 @@
 [submodule "submodules/glm"]
 	path = submodules/glm
 	url = https://github.com/g-truc/glm.git
-[submodule "submodules/freeglut"]
-	path = submodules/freeglut
-	url = https://github.com/freeglut/freeglut
 [submodule "submodules/spdlog"]
 	path = submodules/spdlog
 	url = https://github.com/gabime/spdlog.git
@@ -19,13 +16,7 @@
 [submodule "submodules/glew"]
 	path = submodules/glew
 	url = https://github.com/Perlmint/glew-cmake.git
-[submodule "submodules/bullet3"]
-	path = submodules/bullet3
-	url = https://github.com/bulletphysics/bullet3.git
 [submodule "submodules/SDL2"]
 	path = submodules/SDL2
 	url = https://github.com/libsdl-org/SDL.git
 	branch = SDL2
-[submodule "dihara/dw-sample-framework"]
-	path = dihara/dw-sample-framework
-	url = https://github.com/diharaw/dw-sample-framework.git
