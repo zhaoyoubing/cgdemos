@@ -1,10 +1,10 @@
 #include "hosek_wilkie_sky_model.h"
-#include <glm.hpp>
+#include <glm/glm.hpp>
 #include <algorithm>
 #include <macros.h>
 #include <logger.h>
 #include <profiler.h>
-#include <gtc/matrix_transform.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 #if defined(DWSF_VULKAN)
 #    include <vk_mem_alloc.h>

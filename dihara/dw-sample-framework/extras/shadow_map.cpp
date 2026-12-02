@@ -1,5 +1,5 @@
 #include "shadow_map.h"
-#include <gtc/matrix_transform.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include <macros.h>
 #include <imgui.h>
 

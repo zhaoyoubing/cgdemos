@@ -23,7 +23,15 @@ set(DWSFW_SOURCE ${PROJECT_SOURCE_DIR}/src/timer.cpp
 				 ${PROJECT_SOURCE_DIR}/src/application.cpp
 				 ${PROJECT_SOURCE_DIR}/src/profiler.cpp
 				 ${PROJECT_SOURCE_DIR}/src/demo_player.cpp
-				 ${PROJECT_SOURCE_DIR}/src/aftermath_callbacks.cpp)
+				 ${PROJECT_SOURCE_DIR}/src/aftermath_callbacks.cpp
+				 #${PROJECT_SOURCE_DIR}/extras/brdf_preintegrate_lut.cpp
+				 #${PROJECT_SOURCE_DIR}/extras/cubemap_prefilter.cpp
+				 #${PROJECT_SOURCE_DIR}/extras/cubemap_sh_projection.cpp
+				 #${PROJECT_SOURCE_DIR}/extras/equirectangular_to_cubemap.cpp
+				 ${PROJECT_SOURCE_DIR}/extras/hosek_wilkie_sky_model.cpp
+				 ${PROJECT_SOURCE_DIR}/extras/ray_traced_scene.cpp
+				 ${PROJECT_SOURCE_DIR}/extras/shadow_map.cpp
+				 )
 
 set(DWSFW_HEADERS ${PROJECT_SOURCE_DIR}/include/macros.h
 				  ${PROJECT_SOURCE_DIR}/include/imgui_helpers.h
@@ -37,7 +45,15 @@ set(DWSFW_HEADERS ${PROJECT_SOURCE_DIR}/include/macros.h
 				  ${PROJECT_SOURCE_DIR}/include/logger.h
 				  ${PROJECT_SOURCE_DIR}/include/utility.h
 				  ${PROJECT_SOURCE_DIR}/include/profiler.h
-				  ${PROJECT_SOURCE_DIR}/include/demo_player.h)
+				  ${PROJECT_SOURCE_DIR}/include/demo_player.h
+				  #${PROJECT_SOURCE_DIR}/extras/brdf_preintegrate_lut.h
+				  #${PROJECT_SOURCE_DIR}/extras/cubemap_prefilter.h
+				  #${PROJECT_SOURCE_DIR}/extras/cubemap_sh_projection.h
+				  #${PROJECT_SOURCE_DIR}/extras/equirectangular_to_cubemap.h
+				  ${PROJECT_SOURCE_DIR}/extras/hosek_wilkie_sky_model.h
+				  ${PROJECT_SOURCE_DIR}/extras/ray_traced_scene.h
+				  ${PROJECT_SOURCE_DIR}/extras/shadow_map.h
+				  )
 
 if (USE_VULKAN)
 	list(APPEND DWSFW_HEADERS ${PROJECT_SOURCE_DIR}/include/vk.h ${PROJECT_SOURCE_DIR}/include/extensions_vk.h ${PROJECT_SOURCE_DIR}/external/imgui/backends/imgui_impl_vulkan.h)

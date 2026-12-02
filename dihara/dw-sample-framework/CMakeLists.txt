@@ -50,6 +50,8 @@ endif()
       
 add_subdirectory(src)
 
+#add_subdirectory(src)
+
 # not working at the moment
 if (BUILD_SAMPLES)
 #    add_subdirectory(sample)

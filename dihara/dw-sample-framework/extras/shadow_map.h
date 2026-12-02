@@ -2,7 +2,7 @@
 
 #include <memory>
 #include <ogl.h>
-#include <glm.hpp>
+#include <glm/glm.hpp>
 #include <vk.h>
 
 namespace dw

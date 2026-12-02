@@ -2,7 +2,7 @@
 #include <macros.h>
 #include <vk_mem_alloc.h>
 #include <profiler.h>
-#include <glm.hpp>
+#include <glm/glm.hpp>
 #include <logger.h>
 
 #define IRRADIANCE_CUBEMAP_SIZE 128

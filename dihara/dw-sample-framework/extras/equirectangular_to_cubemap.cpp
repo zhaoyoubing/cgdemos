@@ -1,5 +1,5 @@
 #include "equirectangular_to_cubemap.h"
-#include <glm.hpp>
+#include <glm/glm.hpp>
 #include <algorithm>
 #include <macros.h>
 #include <logger.h>
