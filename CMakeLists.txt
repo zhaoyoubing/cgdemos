@@ -58,6 +58,7 @@ add_subdirectory(submodules/imgui)
 
 add_subdirectory(submodules/SDL2)
 
+add_subdirectory(submodules/VulkanMemoryAllocator)
 
 # --- Include Sub-Apps ---
 add_subdirectory(demos)

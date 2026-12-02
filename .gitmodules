@@ -20,3 +20,12 @@
 	path = submodules/SDL2
 	url = https://github.com/libsdl-org/SDL.git
 	branch = SDL2
+[submodule "submodules/VulkanMemoryAllocator"]
+	path = submodules/VulkanMemoryAllocator
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git
+[submodule "dihara/dw-sample-framework/external/volk"]
+	path = dihara/dw-sample-framework/external/volk
+	url = https://github.com/zeux/volk.git
+[submodule "dihara/dw-sample-framework/external/json"]
+	path = dihara/dw-sample-framework/external/json
+	url = https://github.com/nlohmann/json.git
