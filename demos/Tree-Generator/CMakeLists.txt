@@ -22,13 +22,8 @@ target_sources(${PROJ_NAME}
 # 3. local include
 target_include_directories(${PROJ_NAME} PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}
-  #${CMAKE_SOURCE_DIR}/submodules/SDL2/include 
 )
 
-# 3. local include
-#target_include_directories(${PROJ_NAME} PRIVATE
-#  ${CMAKE_CURRENT_SOURCE_DIR}
-#)
 
 # 4. third-party libraries
 target_link_libraries(${PROJ_NAME} PRIVATE

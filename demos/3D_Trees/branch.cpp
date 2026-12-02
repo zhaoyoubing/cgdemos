@@ -192,7 +192,7 @@ void branch::bud(void)
         }
     } 
 }
-
+// theta is pitch, phi is roll
 void branch::rotate(double A, double B)
 {
     float vx, vy, vz, Ax, Ay, Az, Bx, By, Bz, rx, ry, rz, l;
@@ -628,6 +628,8 @@ int main(int argc, char **argv)
     trunk.grow(500);
     trunk.bud();
     trunk.grow(500);
+    trunk.bud();
+    trunk.grow(800);
 
     // initialize and run program
     glutInit(&argc, argv);                                          // GLUT initialization

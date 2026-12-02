@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 # Define the project/target name in one place here
-set(PROJ_NAME Trees_3D)
+set(PROJ_NAME 3D_Trees)
 
 project(${PROJ_NAME} LANGUAGES CXX)
 
