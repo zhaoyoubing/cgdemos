@@ -10,7 +10,7 @@ option(ALL_APP_FOLDERS "Automatically include all subfolders under apps/" ON)
 if (ALL_APP_FOLDERS)
     message("Compiling all subfolders under apps/")
     # Recursively find all CMakeLists.txt files underneath the 'src' directory
-    file(GLOB_RECURSE CHILD_CMAKE_FILES 
+    file(GLOB CHILD_CMAKE_FILES LIST_DIRECTORIES false
         "${CMAKE_CURRENT_SOURCE_DIR}/*/CMakeLists.txt"
     )
     # Loop through each found file and extract its parent directory
